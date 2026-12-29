@@ -1,0 +1,9 @@
+##gff-version 2
+##source-version rtracklayer 1.60.0
+##date 2023-10-18
+ERCC00043_spike2	Fruehauf2013	transcript	1	1023	.	+	.	frame "."; gene_id "ERCC00043_spike2"; transcript_id "ERCC00043_spike2"; length 1022; placing "1"; ID "ERCC00043_spike2"
+ERCC00170_spikein12	Fruehauf2013	transcript	1	1023	.	+	.	frame "."; gene_id "ERCC00170_spikein12"; transcript_id "ERCC00170_spikein12"; length 1022; placing "2"; ID "ERCC00170_spikein12"
+ERCC00136_spike4	Fruehauf2013	transcript	1	1033	.	+	.	frame "."; gene_id "ERCC00136_spike4"; transcript_id "ERCC00136_spike4"; length 1032; placing "3"; ID "ERCC00136_spike4"
+ERCC00145_spike5	Fruehauf2013	transcript	1	1042	.	+	.	frame "."; gene_id "ERCC00145_spike5"; transcript_id "ERCC00145_spike5"; length 1041; placing "4"; ID "ERCC00145_spike5"
+ERCC00092_spike8	Fruehauf2013	transcript	1	1124	.	+	.	frame "."; gene_id "ERCC00092_spike8"; transcript_id "ERCC00092_spike8"; length 1123; placing "5"; ID "ERCC00092_spike8"
+ERCC00002_spike9	Fruehauf2013	transcript	1	1061	.	+	.	frame "."; gene_id "ERCC00002_spike9"; transcript_id "ERCC00002_spike9"; length 1060; placing "6"; ID "ERCC00002_spike9"

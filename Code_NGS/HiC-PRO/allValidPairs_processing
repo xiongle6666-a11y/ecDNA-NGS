@@ -1,0 +1,28 @@
+### Convert HiC-PRO allValidPairs to pairtool version pairs format
+### Say the file named SampleMerged.allValidPairs, this can be replicates all HiC-PRO output allValidPairs that you merged
+
+awk '{OFS="\t"; print $1,$2,$3,$5,$6,$4,$7}' SampleMerged.allValidPairs|bgzip -c >SampleMerged.contacts.pairs.gz 
+
+### add header
+
+(echo "## pairs format v1.0";  echo "#columns: readID chrom1 pos1 chrom2 pos2 strand1 strand2";  zcat SampleMerged.contacts.pairs.gz)  | bgzip > SampleMerged.contacts.with_header.pairs.gz
+
+### sort
+
+pairtools sort --nproc 12 -o Sort_SampleMerged.contacts.with_header.pairs.gz SampleMerged.contacts.with_header.pairs.gz&
+
+#### ecDNA select (select reads both end mapped to the targeted regions e.g. MYC-CDX2 ecDNA amplicon in COLO320DM cells)###
+
+pairtools select "( (chrom1 == 'chr13' and pos1 >= 27810000 and pos1 <= 27980000) or (chrom1 == 'chr8' and pos1 >= 126425000 and pos1 <= 127997000) ) and ( (chrom2 == 'chr13' and pos2 >= 27810000 and pos2 <= 27980000) or (chrom2 == 'chr8' and pos2 >= 126425000 and pos2 <= 127997000) )" \
+    -o SampleMerged_selected.pairs.gz \
+   Sort_SampleMerged.contacts.with_header.pairs.gz
+
+### selected pairs to .cool file
+
+cooler cload pairs -c1 2 -p1 3 -c2 4 -p2 5 --assembly hg38 /data2/xiongl2/Softwares/HiC_PRO_INSTALL3.1.0/HiC-Pro_3.1.0/chrom_hg38.sizes:100 ./SampleMerged_selected.pairs.gz SampleMerged.cool &
+
+### .cool file to .mcool file
+
+cooler zoomify --nproc 10 --out SampleMerged.mcool --resolutions 200,500,1000,2000,5000,10000,25000,50000,100000,250000,500000,1000000 --balance ./SampleMerged.cool 
+
+
