@@ -1,5 +1,6 @@
-### Convert HiC-PRO allValidPairs to pairtool version pairs format
-### Say the file named SampleMerged.allValidPairs, this can be replicates all HiC-PRO output allValidPairs that you merged
+### Convert HiC-Pro allValidPairs files to the pairs format compatible with pairtools.
+### In this example, SampleMerged.allValidPairs contains valid read pairs
+### pooled across biological replicates processed independently using HiC-Pro.
 
 awk '{OFS="\t"; print $1,$2,$3,$5,$6,$4,$7}' SampleMerged.allValidPairs|bgzip -c >SampleMerged.contacts.pairs.gz 
 
