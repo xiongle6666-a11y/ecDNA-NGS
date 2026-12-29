@@ -1,1 +1,1 @@
-/data2/xiongl2/Softwares/HiC_PRO_INSTALL3.1.0/HiC-Pro_3.1.0/bin/HiC-Pro -i ./HicProInput_Merged -o HicPro_Merged_output -c /data2/xiongl2/Softwares/HiC_PRO_INSTALL3.1.0/HiC-Pro_3.1.0/config-hicpro.txt 
+～/Softwares/HiC_PRO_INSTALL3.1.0/HiC-Pro_3.1.0/bin/HiC-Pro -i ./HicProInput_Merged -o HicPro_Merged_output -c ～/Softwares/HiC_PRO_INSTALL3.1.0/HiC-Pro_3.1.0/config-hicpro.txt 
