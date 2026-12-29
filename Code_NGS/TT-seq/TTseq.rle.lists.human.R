@@ -16,8 +16,8 @@ library(GenomicAlignments)
 library(rtracklayer)
 
 ### human.chrs and intron ###
-load("/data2/xiongl2/Projects/ProcessedData_Human/BasicObjects/human.chrs.lengths.RData")
-load("/data2/xiongl2/Projects/ProcessedData_Human/BasicObjects/human.chrs.RData")
+load("～/Projects/ProcessedData_Human/BasicObjects/human.chrs.lengths.RData")
+load("～/Projects/ProcessedData_Human/BasicObjects/human.chrs.RData")
 
 ### gather parameters ###
 
